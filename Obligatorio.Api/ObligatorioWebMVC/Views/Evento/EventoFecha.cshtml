@@ -1,0 +1,18 @@
+﻿
+<h2>Buscar por fecha de inicio</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.Message))
+{
+    <div class="alert alert-success">
+        @ViewBag.Message
+    </div>
+}
+
+<form asp-action="ListarPorFecha" method="post">
+    <div class="form-group">
+        <label for="fecha">Fecha:</label>
+        <input type="date" name="fecha" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar Eventos</button>
+</form>

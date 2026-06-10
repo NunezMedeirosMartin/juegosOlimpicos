@@ -1,0 +1,107 @@
+﻿@model IEnumerable<WebApp.Models.DisciplinaModel>
+
+@{
+    ViewData["Title"] = "GetDisciplinas";
+}
+
+<h1>GetDisciplinas</h1>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.codigo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.anioIntegracion)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.anioIntegracion)
+            </td>
+                <td>
+                    
+                    @Html.ActionLink("Edit", "EditarDisciplina", new { id = item.id }, new { @class = "btn btn-link", style = "font-weight: bold; color: #007bff; text-decoration: none;" }) |                                       
+                    
+                    @using (Html.BeginForm("EliminarDisciplina", "Disciplina", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()  <!-- Añadir Token de seguridad -->
+                        <input type="hidden" name="id" value="@item.id" />  <!-- Pasar el ID -->
+                        <button type="submit" class="btn btn-link" style="font-weight: bold; color: #dc3545; text-decoration: none; border: none; background-color: transparent;">Delete</button>
+                    }
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+ @* @model IEnumerable<WebApp.Models.DisciplinaModel>
+
+@{
+    ViewData["Title"] = "GetDisciplinas";
+}
+
+<h1>GetDisciplinas</h1>
+
+@if (ViewBag.ErrorMessage != null)
+{
+        <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+        </div>
+}
+else
+{
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.id)</th>
+                    <th>@Html.DisplayNameFor(model => model.codigo)</th>
+                    <th>@Html.DisplayNameFor(model => model.nombre)</th>
+                    <th>@Html.DisplayNameFor(model => model.anioIntegracion)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.id)</td>
+                            <td>@Html.DisplayFor(modelItem => item.codigo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.nombre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.anioIntegracion)</td>
+                            <td>
+                        @Html.ActionLink("Edit", "EditarDisciplina", new { id = item.id }, new { @class = "btn btn-link" }) |
+                        @using (Html.BeginForm("EliminarDisciplina", "Disciplina", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.id" />
+                                        <button type="submit" class="btn btn-link" style="color: #dc3545;">Delete</button>
+                        }
+                            </td>
+                        </tr>
+            }
+            </tbody>
+        </table>
+}
+ *@

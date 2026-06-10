@@ -1,0 +1,91 @@
+﻿@model DTOs.DTOs.EventoDTO.DTOAltaEvento
+
+<h2>Crear Evento</h2>
+
+
+@if (ViewBag.Message != null || ViewBag.ErrorMessage != null)
+{
+    @if (ViewBag.ErrorMessage != null)
+    {
+
+        <div class="alert alert-danger">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success">
+            @ViewBag.Message
+        </div>
+    }
+
+}
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Nombre" class="control-label"></label>
+        <input asp-for="Nombre" class="form-control" required />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Disciplina" class="control-label"></label>
+        <select asp-for="Disciplina" asp-items="@(new SelectList(ViewBag.Disciplinas, "Id", "Nombre"))" class="form-control" required>
+            <option value="">Seleccione una disciplina</option>
+        </select>
+        <span asp-validation-for="Disciplina" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Todos los Atletas</label>
+        <select asp-for="Atletas" asp-items="@(new MultiSelectList(ViewBag.Atletas, "Id", "Nombre"))" class="form-control atleta-select" multiple="multiple" required>
+        </select>
+        <span asp-validation-for="Atletas" class="text-danger"></span>
+        @ViewBag.Error
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FechaInicio" class="control-label"></label>
+        <input asp-for="FechaInicio" class="form-control" type="date" required />
+        <span asp-validation-for="FechaInicio" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FechaFin" class="control-label"></label>
+        <input asp-for="FechaFin" class="form-control" type="date" required />
+        <span asp-validation-for="FechaFin" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Crear Evento</button>
+    </div>
+</form>
+
+<style>
+    .atleta-select {
+        width: 100%; 
+        height: 200px; 
+    }
+
+        .atleta-select option:checked {
+            background-color: blue; 
+            color: white; 
+        }
+</style>
+
+@* @section Scripts {
+    @await Html.RenderPartialAsync("_ValidationScriptsPartial")
+} *@
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.atleta-select').on('change', function () {
+            
+            $(this).find('option').css('background-color', '').css('color', '');
+
+            
+            $(this).find('option:selected').css('background-color', 'blue').css('color', 'white');
+        });
+    });
+</script>

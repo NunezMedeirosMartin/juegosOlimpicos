@@ -1,0 +1,47 @@
+﻿@model WebApp.Models.DisciplinaModel
+
+@{
+    ViewData["Title"] = "EditarDisciplina";
+}
+
+<h1>Editar Disciplina</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <!-- Usamos POST, pero simulamos PUT con _method -->
+        <form method="post" asp-action="EditarDisciplina">
+            
+            <!-- Agregamos un campo oculto para simular el PUT -->
+            <input type="hidden" name="_method" value="PUT" />
+
+            <!-- Campo oculto para el id -->
+            <input type="hidden" asp-for="id" />
+
+            <div class="form-group">
+                <label asp-for="codigo" class="control-label"></label>
+                <input asp-for="codigo" class="form-control" />
+                <span asp-validation-for="codigo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="nombre" class="control-label"></label>
+                <input asp-for="nombre" class="form-control" />
+                <span asp-validation-for="nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="anioIntegracion" class="control-label"></label>
+                <input asp-for="anioIntegracion" class="form-control" />
+                <span asp-validation-for="anioIntegracion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+

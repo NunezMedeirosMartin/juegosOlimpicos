@@ -1,0 +1,62 @@
+﻿@model List<WebApp.Models.DTOAtletaModel>
+
+@{
+    ViewData["Title"] = "Obtener Atletas por Disciplina";
+}
+
+<h1>Obtener Atletas dado un ID de Disciplina</h1>
+
+<!-- Mostrar errores de ModelState -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="ObtenerAtletasPorDisciplina" method="post">
+            <div class="form-group">
+                <label for="disciplinaId">Disciplina</label>
+                <input type="number" class="form-control" id="disciplinaId" name="disciplinaId" required />
+            </div>
+            <input type="submit" value="Listar Atletas" class="btn btn-primary" />
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.Count > 0)
+{
+    <h3>Atletas de la Disciplina</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>País</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var atleta in Model)
+            {
+                <tr>
+                    <td>@atleta.id</td>
+                    <td>@atleta.nombre</td>
+                    <td>@atleta.apellido</td>
+                    <td>@atleta.pais</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model != null && Model.Count == 0)
+{
+    <p>No se encontraron atletas para esta disciplina.</p>
+}

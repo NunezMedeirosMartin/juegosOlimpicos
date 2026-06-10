@@ -1,0 +1,58 @@
+﻿@model WebApp.Models.DisciplinaModel
+
+@{
+    ViewData["Title"] = "GetDisciplinaPorId";
+}
+
+<h1>GetDisciplinaPorId</h1>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="GetDisciplinaPorId">
+            <div class="form-group">
+                <label for="id">Disciplina</label>
+                <input type="number" class="form-control" id="id" name="id" value="" />
+            </div>
+            <input type="submit" value="Listar" class="btn btn-primary" />
+        </form>
+    </div>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+@if (Model != null){
+<div>
+    <h4>DisciplinaModel</h4>
+    <hr />
+    <dl class="row">
+       
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.codigo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.codigo)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.nombre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.nombre)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.anioIntegracion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.anioIntegracion)
+        </dd>
+    </dl>
+</div>
+<div>
+    
+    <a asp-action="Index">Back to List</a>
+</div>
+}

@@ -1,0 +1,13 @@
+﻿@model LoginModel
+
+<form method="post">
+
+    <input type="text" placeholder="Email" asp-for="email" /><br>
+    <input type="pass" placeholder="Password" asp-for="contrasenia" /><br>
+    <input type="hidden" placeholder="Rol" asp-for="rol" value="rol" />
+    <input type="submit" value="Login">
+</form>
+
+
+@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+

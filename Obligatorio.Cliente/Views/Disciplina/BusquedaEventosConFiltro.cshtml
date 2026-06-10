@@ -1,0 +1,78 @@
+﻿@model IEnumerable<WebApp.Models.EventoModel>
+
+@{
+    ViewData["Title"] = "BusquedaEventosConFiltro";
+}
+
+<h1>Busqueda de Eventos con Filtro</h1>
+
+<!-- Formulario para Filtros -->
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" asp-action="BusquedaEventosConFiltro">
+            <div class="form-group">
+                <label for="disciplinaId">Disciplina</label>
+                <input type="number" class="form-control" id="disciplinaId" name="disciplinaId" />
+            </div>
+            <div class="form-group">
+                <label for="fechaInicio">Fecha de Inicio</label>
+                <input type="date" class="form-control" id="fechaInicio" name="fechaInicio"  />
+            </div>
+            <div class="form-group">
+                <label for="fechaFin">Fecha de Fin</label>
+                <input type="date" class="form-control" id="fechaFin" name="fechaFin"  />
+            </div>
+            <div class="form-group">
+                <label for="nombreEvento">Nombre del Evento</label>
+                <input type="text" class="form-control" id="nombreEvento" name="nombreEvento" />
+            </div>
+            <div class="form-group">
+                <label for="puntajeMin">Puntaje Mínimo</label>
+                <input type="number" class="form-control" id="puntajeMin" name="puntajeMin"  />
+            </div>
+            <div class="form-group">
+                <label for="puntajeMax">Puntaje Máximo</label>
+                <input type="number" class="form-control" id="puntajeMax" name="puntajeMax" />
+            </div>
+            <input type="submit" value="Filtrar" class="btn btn-primary" />
+        </form>
+    </div>
+</div>
+
+<!-- Mostrar mensaje de error si existe -->
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<!-- Mostrar los eventos si el modelo no es null -->
+@if (Model != null && Model.Any())
+{
+    <h3>Eventos Encontrados</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.id)</th>
+                <th>@Html.DisplayNameFor(model => model.nombre)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaInicio)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaFin)</th>
+            
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaInicio)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaFin)</td>
+                   
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

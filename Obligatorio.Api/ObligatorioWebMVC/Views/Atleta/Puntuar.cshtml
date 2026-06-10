@@ -1,0 +1,57 @@
+﻿@model List<DTOs.DTOs.AtletaDTO.DTOAtletaSimple>
+
+@{
+    ViewBag.Title = "Puntuar Atletas";
+}
+
+@if (TempData["Message"] != null || TempData["ErrorMessage"] != null)
+{
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+}
+
+<h2>Puntuar Atletas del Evento</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Pais</th>
+            <th>Puntuación</th>            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var atleta in Model)
+        {
+            <tr>
+                <td>@atleta.Id</td>
+                <td>@atleta.Nombre</td>
+                <td>@atleta.Apellido</td>
+                <td>@atleta.Pais.Nombre</td>
+                
+                <td>
+                    <form method="post" action="@Url.Action("Puntuar", "Atleta")">
+                
+                        <input type="double" name="puntuacion" class="form-control" min="0" max="10" required />
+                
+                        <input type="hidden" name="idEvento" value="@ViewBag.IdEvento" /> 
+                        <input type="hidden" name="atletaId" value="@atleta.Id" /> 
+                        <button type="submit" class="btn btn-danger">Puntuar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+   
